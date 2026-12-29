@@ -1,0 +1,3 @@
+URL len 1780
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +1.1% on BTC 15m, Oct 1, 2026 to Dec 29, 2026. Buy and hold: −42.2%. | Net profit | 551.95 USD | 1.10% | Open profit | 0.00 USD | Max drawdown | 2,874.68 USD | 5.51% | Total trades | 376 | Percent profitable | 58.78% | Profit factor | 1.018 | Average trade | 1.47 USD | 0.01% | Buy and hold | −21,084.68 USD | −42.17% | Strategy | Buy and hold | Charts
+ERRS []

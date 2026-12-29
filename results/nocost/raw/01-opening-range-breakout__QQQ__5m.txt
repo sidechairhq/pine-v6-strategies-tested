@@ -1,0 +1,3 @@
+URL len 2374
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | −2.1% on QQQ 5m, Dec 30, 2025 to Dec 29, 2026. Buy and hold: +9.3%. | Net profit | −1,030.26 USD | −2.06% | Open profit | 0.00 USD | Max drawdown | 4,676.27 USD | 9.04% | Total trades | 250 | Percent profitable | 43.60% | Profit factor | 0.941 | Average trade | −4.12 USD | −0.02% | Buy and hold | 4,667.64 USD | 9.34% | Strategy | Buy and hold | Charts
+ERRS []

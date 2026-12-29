@@ -1,0 +1,42 @@
+//@version=6
+strategy("Opening range breakout", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 50,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+// Range = high and low of the first N minutes after the 9:30 New York open.
+// First close outside the range after that window: long above, short below.
+// Stop at the opposite side of the range, target = reward-to-risk multiple, one trade a day, flat by 15:55.
+rangeMin = input.int(15, "Opening range (minutes)", minval = 5, step = 5)
+rr       = input.float(2.0, "Reward to risk", minval = 0.5, step = 0.5)
+
+mins    = hour(time, "America/New_York") * 60 + minute(time, "America/New_York")
+inRange = mins >= 570 and mins < 570 + rangeMin
+inTrade = mins >= 570 + rangeMin and mins < 955
+
+var float hi   = na
+var float lo   = na
+var bool  done = false
+
+if inRange and not inRange[1]
+    hi := high
+    lo := low
+    done := false
+else if inRange
+    hi := math.max(hi, high)
+    lo := math.min(lo, low)
+
+plot(inTrade ? hi : na, "Range high", color = color.teal, style = plot.style_linebr)
+plot(inTrade ? lo : na, "Range low", color = color.red, style = plot.style_linebr)
+
+if inTrade and not done and strategy.position_size == 0 and not na(hi)
+    if close > hi
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Long exit", "Long", stop = lo, limit = close + rr * (close - lo))
+        done := true
+    else if close < lo
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Short exit", "Short", stop = hi, limit = close - rr * (hi - close))
+        done := true
+
+if not inTrade and strategy.position_size != 0
+    strategy.close_all("End of day")

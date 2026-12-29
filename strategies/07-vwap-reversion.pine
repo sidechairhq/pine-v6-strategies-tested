@@ -1,0 +1,28 @@
+//@version=6
+strategy("VWAP band reversion", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 50,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+// Daily-anchored VWAP with standard deviation bands. Fade a close outside the band, exit at VWAP.
+// A stop sits a multiple of ATR beyond the entry and everything is closed when a new day starts.
+bandMult = input.float(2.0, "Band width (std dev)", minval = 0.5, step = 0.25)
+atrMult  = input.float(2.0, "Stop distance (ATR)", minval = 0.5, step = 0.5)
+
+[vwap, upperBand, lowerBand] = ta.vwap(hlc3, timeframe.change("D"), bandMult)
+atr = ta.atr(14)
+
+plot(vwap, "VWAP", color = color.orange)
+plot(upperBand, "Upper band", color = color.teal)
+plot(lowerBand, "Lower band", color = color.teal)
+
+newDay = timeframe.change("D")
+if newDay
+    strategy.close_all("New day")
+
+if not newDay and strategy.position_size == 0
+    if close < lowerBand
+        strategy.entry("Long", strategy.long)
+        strategy.exit("Long exit", "Long", limit = vwap, stop = close - atrMult * atr)
+    else if close > upperBand
+        strategy.entry("Short", strategy.short)
+        strategy.exit("Short exit", "Short", limit = vwap, stop = close + atrMult * atr)

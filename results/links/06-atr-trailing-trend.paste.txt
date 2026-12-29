@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "KhGAXsYIgx", "title": "ATR trailing stop trend follow, Pine v6", "url": "https://sidechair.trading/pine/s/KhGAXsYIgx", "path": "/pine/s/KhGAXsYIgx", "card": "/pine/s/KhGAXsYIgx.png", "snap": "/pine/s/KhGAXsYIgx/snap.png", "editor": "/pine?shared=KhGAXsYIgx"}
+NO AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +18.9% on SPY 1D, Jan 3, 2017 to Dec 28, 2026. Buy and hold: +228.2%. | Net profit | 9,440.11 USD | 18.88% | Open profit | 0.00 USD | Max drawdown | 4,673.16 USD | 8.72% | Total trades | 65 | Percent profitable | 44.62% | Profit factor | 1.451 | Average trade | 145.23 USD | 0.58% | Buy and hold | 114,099.72 USD | 228.20% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

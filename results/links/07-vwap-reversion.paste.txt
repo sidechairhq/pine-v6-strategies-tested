@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "N9DZxsYloi", "title": "VWAP band reversion, Pine v6", "url": "https://sidechair.trading/pine/s/N9DZxsYloi", "path": "/pine/s/N9DZxsYloi", "card": "/pine/s/N9DZxsYloi.png", "snap": "/pine/s/N9DZxsYloi/snap.png", "editor": "/pine?shared=N9DZxsYloi"}
+NO AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | −47.6% on SPY 5m, Dec 30, 2025 to Dec 29, 2026. Buy and hold: +7.3%. | Net profit | −23,804.39 USD | −47.61% | Open profit | 8.84 USD | Max drawdown | 23,816.28 USD | 47.63% | Total trades | 1,404 | Percent profitable | 28.63% | Profit factor | 0.348 | Average trade | −16.95 USD | −0.09% | Buy and hold | 3,658.80 USD | 7.32% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

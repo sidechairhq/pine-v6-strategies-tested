@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "4S9A1bo1SY", "title": "Bollinger band reversion, Pine v6", "url": "https://sidechair.trading/pine/s/4S9A1bo1SY", "path": "/pine/s/4S9A1bo1SY", "card": "/pine/s/4S9A1bo1SY.png", "snap": "/pine/s/4S9A1bo1SY/snap.png", "editor": "/pine?shared=4S9A1bo1SY"}
+NO AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | −34.5% on SPY 1h, Dec 31, 2021 to Dec 29, 2026. Buy and hold: +55.2%. | Net profit | −17,250.75 USD | −34.50% | Open profit | 0.00 USD | Max drawdown | 17,412.54 USD | 34.77% | Total trades | 706 | Percent profitable | 57.37% | Profit factor | 0.697 | Average trade | −24.43 USD | −0.12% | Buy and hold | 27,577.08 USD | 55.15% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

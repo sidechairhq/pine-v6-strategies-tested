@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "lKrJSYIhqn", "title": "EMA cross long and short, Pine v6", "url": "https://sidechair.trading/pine/s/lKrJSYIhqn", "path": "/pine/s/lKrJSYIhqn", "card": "/pine/s/lKrJSYIhqn.png", "snap": "/pine/s/lKrJSYIhqn/snap.png", "editor": "/pine?shared=lKrJSYIhqn"}
+NO AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | −27.5% on SPY 1h, Dec 31, 2021 to Dec 29, 2026. Buy and hold: +55.2%. | Net profit | −14,440.27 USD | −28.88% | Open profit | 685.00 USD | Max drawdown | 19,273.02 USD | 35.90% | Total trades | 393 | Percent profitable | 28.24% | Profit factor | 0.742 | Average trade | −36.74 USD | −0.17% | Buy and hold | 27,577.08 USD | 55.15% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

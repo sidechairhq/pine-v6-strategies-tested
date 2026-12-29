@@ -1,0 +1,7 @@
+01-opening-range-breakout.json | success True | reason None | errors 0 | warnings 0
+02-ema-cross.json | success True | reason None | errors 0 | warnings 0
+03-rsi2-mean-reversion.json | success True | reason None | errors 0 | warnings 0
+04-donchian-breakout.json | success True | reason None | errors 0 | warnings 0
+05-bollinger-reversion.json | success True | reason None | errors 0 | warnings 0
+06-atr-trailing-trend.json | success True | reason None | errors 0 | warnings 0
+07-vwap-reversion.json | success True | reason None | errors 0 | warnings 0

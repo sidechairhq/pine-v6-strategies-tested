@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "LIMaFbQ8TW", "title": "Opening range breakout, Pine v6", "url": "https://sidechair.trading/pine/s/LIMaFbQ8TW", "path": "/pine/s/LIMaFbQ8TW", "card": "/pine/s/LIMaFbQ8TW.png", "snap": "/pine/s/LIMaFbQ8TW/snap.png", "editor": "/pine?shared=LIMaFbQ8TW"}
+AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +0.5% on SPY 5m, Nov 18, 2026 to Dec 29, 2026. Buy and hold: +1.1%. Only 26 closed trades, too few to trust. More history is still loading. | Net profit | 251.44 USD | 0.50% | Open profit | 0.00 USD | Max drawdown | 799.87 USD | 1.58% | Total trades | 26 | Percent profitable | 42.31% | Profit factor | 1.132 | Average trade | 9.67 USD | 0.04% | Buy and hold | 556.05 USD | 1.11% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

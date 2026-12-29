@@ -1,0 +1,26 @@
+//@version=6
+strategy("Donchian channel breakout", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 50,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+// Turtle-style channel: enter on a close beyond the prior N-bar high or low, exit on the shorter opposite channel.
+entryLen = input.int(20, "Entry channel", minval = 2)
+exitLen  = input.int(10, "Exit channel", minval = 2)
+
+upperEntry = ta.highest(high, entryLen)[1]
+lowerEntry = ta.lowest(low, entryLen)[1]
+upperExit  = ta.highest(high, exitLen)[1]
+lowerExit  = ta.lowest(low, exitLen)[1]
+
+plot(upperEntry, "Entry high", color = color.teal)
+plot(lowerEntry, "Entry low", color = color.red)
+
+if close > upperEntry
+    strategy.entry("Long", strategy.long)
+if close < lowerEntry
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0 and close < lowerExit
+    strategy.close("Long", comment = "Exit channel")
+if strategy.position_size < 0 and close > upperExit
+    strategy.close("Short", comment = "Exit channel")

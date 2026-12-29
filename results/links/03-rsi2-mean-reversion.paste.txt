@@ -1,0 +1,4 @@
+PASTE 201 {"slug": "GMDbxIIL3e", "title": "RSI(2) mean reversion, Pine v6", "url": "https://sidechair.trading/pine/s/GMDbxIIL3e", "path": "/pine/s/GMDbxIIL3e", "card": "/pine/s/GMDbxIIL3e.png", "snap": "/pine/s/GMDbxIIL3e/snap.png", "editor": "/pine?shared=GMDbxIIL3e"}
+NO AUTO-RUN
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +11.3% on SPY 1D, Jan 3, 2017 to Dec 28, 2026. Buy and hold: +228.2%. | Net profit | 5,659.02 USD | 11.32% | Open profit | 0.00 USD | Max drawdown | 3,923.77 USD | 7.84% | Total trades | 82 | Percent profitable | 68.29% | Profit factor | 1.567 | Average trade | 69.01 USD | 0.27% | Buy and hold | 114,099.72 USD | 228.20% | Strategy | Buy and hold | Charts
+BUTTONS ['Update on chart']

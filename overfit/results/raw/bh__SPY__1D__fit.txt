@@ -1,0 +1,3 @@
+URL len 867
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +112.1% on SPY 1D, Jan 3, 2017 to Dec 28, 2026. Buy and hold: +228.2%. Only 1 closed trade, too few to trust. | Net profit | 56,045.60 USD | 112.09% | Open profit | 0.00 USD | Max drawdown | 1,626.56 USD | 3.25% | Total trades | 1 | Percent profitable | 100.00% | Profit factor | ∞ | Average trade | 56,045.60 USD | 112.40% | Buy and hold | 114,099.72 USD | 228.20% | Strategy | Buy and hold | Charts
+ERRS []

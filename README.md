@@ -56,7 +56,7 @@ Each file starts with `//@version=6` and compiles clean in TradingView's public 
 ## Limits you should know
 
 - The logged-out engine holds a window that depends on the timeframe: about a year of 5-minute bars, a year (BTC) to five years (SPY) of 1-hour bars, about three months of BTC 15-minute bars. The window moves every day, so your numbers will not match these.
-- The strategies use textbook defaults. None is tuned, none is tested out of sample, and the same cost model is used for stocks and BTC.
+- The strategies use textbook defaults. None is tuned, and the same cost model is used for stocks and BTC. The [overfit](overfit/README.md) folder reruns five of them on an earlier and a later period.
 - Costs are blunt. 0.05% per order is close to a crypto taker fee and heavy for SPY and QQQ.
 - SPY and QQQ shorts assume the borrow is free and always available.
 - Daily SPY bars end on the last closed session.

@@ -1,0 +1,14 @@
+//@version=6
+strategy("Buy and hold over a window", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0, slippage = 0)
+
+// Window: new entries only while FROM <= bar time < TO; an open trade is closed when the window ends.
+fromT = timestamp("UTC", 2024, 7, 1, 0, 0)
+toT   = timestamp("UTC", 2035, 1, 1, 0, 0)
+inWin = time >= fromT and time < toT
+if time >= toT
+    strategy.close_all()
+
+if inWin and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)

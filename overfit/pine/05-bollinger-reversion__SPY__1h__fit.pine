@@ -1,0 +1,35 @@
+//@version=6
+strategy("Bollinger band reversion", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 50,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+// Window: new entries only while FROM <= bar time < TO; an open trade is closed when the window ends.
+fromT = timestamp("UTC", 2000, 1, 1, 0, 0)
+toT   = timestamp("UTC", 2024, 7, 1, 0, 0)
+inWin = time >= fromT and time < toT
+if time >= toT
+    strategy.close_all()
+
+
+// Fade closes outside the bands and take profit at the middle line. No stop: the exit is the middle line only.
+len  = input.int(20, "Length", minval = 5)
+mult = input.float(2.0, "Band width (std dev)", minval = 0.5, step = 0.25)
+
+basis = ta.sma(close, len)
+dev   = mult * ta.stdev(close, len)
+upper = basis + dev
+lower = basis - dev
+
+plot(basis, "Middle", color = color.orange)
+plot(upper, "Upper", color = color.teal)
+plot(lower, "Lower", color = color.teal)
+
+if inWin and close < lower and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if inWin and close > upper and strategy.position_size == 0
+    strategy.entry("Short", strategy.short)
+
+if strategy.position_size > 0 and close >= basis
+    strategy.close("Long", comment = "Middle line")
+if strategy.position_size < 0 and close <= basis
+    strategy.close("Short", comment = "Middle line")

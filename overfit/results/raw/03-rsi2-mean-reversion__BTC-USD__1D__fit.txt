@@ -1,0 +1,3 @@
+URL len 1781
+Strategy Tester | Compiled | Overview | Performance | Trades | Compare | Share results | +19.7% on BTC 1D, Jul 8, 2021 to Dec 29, 2026. Buy and hold: +43.5%. Only 19 closed trades, too few to trust. | Net profit | 9,845.17 USD | 19.69% | Open profit | 0.00 USD | Max drawdown | 3,385.58 USD | 6.26% | Total trades | 19 | Percent profitable | 78.95% | Profit factor | 4.289 | Average trade | 518.17 USD | 1.93% | Buy and hold | 21,740.43 USD | 43.48% | Strategy | Buy and hold | Charts
+ERRS []

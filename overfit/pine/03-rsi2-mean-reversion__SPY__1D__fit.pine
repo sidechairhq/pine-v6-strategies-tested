@@ -1,0 +1,30 @@
+//@version=6
+strategy("RSI(2) mean reversion, long only", overlay = true, initial_capital = 50000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 50,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 2)
+
+// Window: new entries only while FROM <= bar time < TO; an open trade is closed when the window ends.
+fromT = timestamp("UTC", 2000, 1, 1, 0, 0)
+toT   = timestamp("UTC", 2022, 1, 1, 0, 0)
+inWin = time >= fromT and time < toT
+if time >= toT
+    strategy.close_all()
+
+
+// Buy a deep two-bar RSI dip while price is above its long average, sell when price closes back above a short average.
+rsiLen   = input.int(2, "RSI length", minval = 2)
+dipLevel = input.float(10.0, "Buy below RSI", minval = 1, maxval = 50)
+trendLen = input.int(200, "Trend SMA", minval = 20)
+exitLen  = input.int(5, "Exit SMA", minval = 2)
+
+rsi    = ta.rsi(close, rsiLen)
+trend  = ta.sma(close, trendLen)
+exitMa = ta.sma(close, exitLen)
+
+plot(trend, "Trend SMA", color = color.orange)
+plot(exitMa, "Exit SMA", color = color.teal)
+
+if inWin and rsi < dipLevel and close > trend and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+if strategy.position_size > 0 and close > exitMa
+    strategy.close("Long", comment = "Back above SMA")

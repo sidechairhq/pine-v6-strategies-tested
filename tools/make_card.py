@@ -1,4 +1,4 @@
-# Draws assets/results-card.png (1600x900) from results/results.json. Needs a Chromium with a debugging port in RD_CDP and the Geist font file.
+# Draws assets/headline.png (1200x675, text 46 px and up, readable on a phone) and assets/results-card.png (1600x900 table card) from results/results.json. Needs a Chromium with a debugging port in RD_CDP and the Geist font file.
 # Usage: python make_card.py <path to Geist-Variable.ttf>
 import base64, json, os, pathlib, sys, tempfile
 from playwright.sync_api import sync_playwright
@@ -43,14 +43,46 @@ h1{{font-weight:500;font-size:54px;letter-spacing:-.01em;line-height:1}}
 <div class="head"><div>Strategy</div><div>First market</div><div>Second market</div></div>
 {rows}
 <div class="foot">0.05% commission and 2 ticks slippage per order. Examples to learn from, not advice.</div>"""
-tmp = pathlib.Path(tempfile.gettempdir()) / "pine-v6-card.html"
-tmp.write_text(html, encoding="utf-8")
+
+# Headline picture: counts, best and worst run all come from results.json.
+label = dict(NAMES)
+pos = sum(r["net_pct"] > 0 for r in res)
+spy = [r for r in res if r["asked_symbol"] == "SPY"]
+assert all(r["net_pct"] < r["bh_pct"] for r in spy)
+best, worst = max(res, key=lambda r: r["net_pct"]), min(res, key=lambda r: r["net_pct"])
+def pick(tag, r):
+    c = "#7fcaff" if r["net_pct"] >= 0 else "#ff9cbc"
+    return (f'<div class="pk"><span class="k">{tag}</span><span class="n">{label[r["file"]].split()[0]} <em>{r["asked_symbol"]} {r["tf"]}</em></span>'
+            f'<span class="v" style="color:{c}">{fmt(r["net_pct"])}</span></div>')
+hl = f"""<!doctype html><meta charset=utf-8><style>
+@font-face{{font-family:G;src:url(data:font/ttf;base64,{font});font-weight:100 900}}
+*{{box-sizing:border-box;margin:0}}
+body{{width:1200px;height:675px;background:#000;color:#f7f7f7;font-family:G;font-weight:400;padding:76px 64px 0}}
+.lab{{font-size:46px;color:#a6a6a6;line-height:1}}
+h1{{font-weight:500;font-size:88px;letter-spacing:-.015em;line-height:1.02;margin-top:22px}}
+h1 b{{font-weight:500;color:#7fcaff}}
+.bh{{font-size:52px;font-weight:500;margin-top:34px;line-height:1.1}}
+.pk{{display:flex;align-items:baseline;font-size:46px;line-height:1;margin-top:26px}}
+.pk .k{{width:172px;white-space:nowrap;color:#a6a6a6}}
+.pk .n{{flex:1;font-weight:500}}
+.pk em{{white-space:nowrap;font-style:normal;font-weight:400;color:#a6a6a6;margin-left:6px}}
+.pk .v{{font-weight:500}}
+.pk+.pk{{margin-top:22px}}
+</style>
+<div class="lab">{len(res) // 2} Pine v6 strategies, {len(res)} runs</div>
+<h1><b>{pos} of {len(res)}</b> runs ended positive with costs.</h1>
+<div class="bh">Buy and hold beat all {len(spy)} SPY runs.</div>
+<div style="margin-top:22px">{pick("Best", best)}{pick("Worst", worst)}</div>"""
+PAGES = [(html, 1600, 900, "results-card.png"), (hl, 1200, 675, "headline.png")]
 (root / "assets").mkdir(exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.connect_over_cdp(os.environ.get("RD_CDP", "http://127.0.0.1:9501"))
-    ctx = b.new_context(viewport={"width": 1600, "height": 900})
-    pg = ctx.new_page()
-    pg.goto(tmp.as_uri()); pg.wait_for_timeout(800)
-    print("scroll", pg.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]"))
-    pg.screenshot(path=str(root / "assets" / "results-card.png"))
-    ctx.close()
+    for src, w, h, out in PAGES:
+        tmp = pathlib.Path(tempfile.gettempdir()) / "pine-v6-card.html"
+        tmp.write_text(src, encoding="utf-8")
+        ctx = b.new_context(viewport={"width": w, "height": h})
+        pg = ctx.new_page()
+        pg.goto(tmp.as_uri()); pg.wait_for_timeout(800)
+        print(out, "scroll", pg.evaluate("() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight]"))
+        pg.screenshot(path=str(root / "assets" / out))
+        ctx.close()

@@ -1,10 +1,14 @@
 # Pine Script v6 strategies, tested
 
-![Seven Pine v6 strategies, 14 measured runs, net profit per market](assets/results-card.png)
+![6 of 14 runs ended positive with costs. Buy and hold beat all 7 SPY runs. Best RSI(2) on BTC-USD 1D, worst VWAP on SPY 5m.](assets/headline.png)
 
 Seven classic strategies written in Pine Script v6, each measured on two markets, every run published, losers included.
 
 They are examples to learn from and fork. Not trading advice, and a result here is only what the engine printed for its window on one day.
+
+## All 14 runs
+
+![Net profit for each of the 14 runs, 7 strategies on 2 markets](assets/results-card.png)
 
 ## The strategies
 

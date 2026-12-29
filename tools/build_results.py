@@ -74,12 +74,17 @@ for r in main:
     print(r["file"], r["asked_symbol"], r["tf"], r["engine_symbol"], r["start"], "->", r["end"], r["trades"], r["net_pct"], r["win_pct"], r["dd_pct"], r["pf"])
 
 # README: table and the two counted sentences come from the same json, so they cannot drift from RESULTS.md.
-def short_table(rows):
-    L = ["| Strategy | Market | Window | Total trades | Net % | Win % | Max drawdown | Profit factor |", "|---|---|---|---:|---:|---:|---:|---:|"]
-    for r in rows:
-        L.append(f"| [{row_label(r['file'])}](strategies/{r['file']}.pine) | {r['asked_symbol']} {r['tf']} | {r['start']} to {r['end']} | {r['trades']} | "
-                 f"{fp(r['net_pct'], True)} | {r['win_pct']:.1f}% | {r['dd_pct']:.1f}% | {r['pf']:.2f} |")
-    return "\n".join(L)
+def short_blocks(rows):
+    # One block per strategy, one two-line item per run, so it reads on a phone. The wide table stays in RESULTS.md.
+    out = []
+    for key, name in RUNS:
+        runs = [r for r in rows if r["file"] == key]
+        out.append(f"**[{name}](strategies/{key}.pine)**\n")
+        for r in runs:
+            out.append(f"- {r['asked_symbol']} {r['tf']}: net {fp(r['net_pct'], True)}, win {r['win_pct']:.1f}%, max drawdown {r['dd_pct']:.1f}%<br>"
+                       f"{r['trades']} trades, profit factor {r['pf']:.2f}, {r['start']} to {r['end']}")
+        out.append("")
+    return "\n".join(out).rstrip()
 pos, pos0 = sum(r["net_pct"] > 0 for r in main), sum(r["net_pct"] > 0 for r in nc)
 orb = {r["asked_symbol"]: r for r in main if r["file"] == "01-opening-range-breakout"}
 orb0 = {r["asked_symbol"]: r for r in nc if r["file"] == "01-opening-range-breakout"}
@@ -90,5 +95,5 @@ read = (f"{pos} of {len(main)} runs ended in profit with costs. With commission 
         f"(same 249 trades). The 5-minute and 1-hour runs trade the most, so costs hit them hardest.")
 t = (root / "tools" / "README.tmpl.md").read_text(encoding="utf-8")
 assert orb["SPY"]["trades"] == orb0["SPY"]["trades"] == 249
-(root / "README.md").write_text(t.replace("{{TABLE}}", short_table(main)).replace("{{READ}}", read), encoding="utf-8")
+(root / "README.md").write_text(t.replace("{{TABLE}}", short_blocks(main)).replace("{{READ}}", read), encoding="utf-8")
 print("README written;", read)
